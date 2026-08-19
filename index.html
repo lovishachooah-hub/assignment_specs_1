@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Lab — Year 7 English Digital Storytelling</title>
+<meta name="description" content="Your hub for the Year 7 English digital storytelling project: the brief, resources, planning activities and a Help Centre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   STORY LAB — Year 7 English digital storytelling hub
+   Design direction: risograph-printed storyboard wall.
+   Newsprint paper, halftone dots, two-colour misregistration,
+   film-strip framing. Body face is Atkinson Hyperlegible,
+   designed for low-vision readers — chosen for the mixed-ability
+   cohort, not for looks.
+   ============================================================ */
+
+:root{
+  --paper:#F6F2E8;
+  --card:#FFFDF7;
+  --ink:#171730;
+  --ink-soft:#4A4A68;
+  --blue:#2E43D9;
+  --red:#F0503F;
+  --yellow:#FFC93C;
+  --lilac:#DDD8FF;
+  --line:2px solid var(--ink);
+  --pop:4px 4px 0 var(--ink);
+  --pop-sm:3px 3px 0 var(--ink);
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Verdana",system-ui,sans-serif;
+  --mono:"DM Mono","Courier New",monospace;
+  --pad:clamp(16px,4vw,28px);
+  --fs:1;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{
+  margin:0;
+  font-family:var(--body);
+  font-size:calc(17px * var(--fs));
+  line-height:1.65;
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:radial-gradient(var(--ink) 0.7px, transparent 0.7px);
+  background-size:14px 14px;
+  background-attachment:fixed;
+  -webkit-text-size-adjust:100%;
+}
+body::before{ /* softens the halftone so text stays readable */
+  content:"";position:fixed;inset:0;background:var(--paper);opacity:.93;z-index:-1;pointer-events:none;
+}
+body.big-text{--fs:1.2;line-height:1.78}
+
+h1,h2,h3,h4{font-family:var(--display);line-height:1.05;margin:0 0 .4em;letter-spacing:-.02em}
+h1{font-size:calc(clamp(38px,7.5vw,76px) * var(--fs));font-weight:800}
+h2{font-size:calc(clamp(28px,4.6vw,44px) * var(--fs));font-weight:800}
+h3{font-size:calc(clamp(20px,2.6vw,26px) * var(--fs));font-weight:700}
+h4{font-size:calc(18px * var(--fs));font-weight:700;letter-spacing:0}
+p{margin:0 0 1em}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:2px}
+img,svg{max-width:100%}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:12px 18px;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* ---------- mono utility label ---------- */
+.eyebrow{
+  font-family:var(--mono);font-size:calc(12px * var(--fs));letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-soft);margin:0 0 10px;display:block;
+}
+
+/* ---------- header ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;background:var(--card);
+  border-bottom:var(--line);
+}
+.topbar-in{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px var(--pad);max-width:1120px;margin:0 auto}
+.brand{font-family:var(--display);font-weight:800;font-size:calc(21px * var(--fs));text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:9px;white-space:nowrap}
+.brand-dot{width:16px;height:16px;background:var(--red);border:2px solid var(--ink);border-radius:50%;flex:none}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav a{
+  font-family:var(--mono);font-size:calc(12.5px * var(--fs));letter-spacing:.06em;text-transform:uppercase;
+  text-decoration:none;color:var(--ink);padding:7px 11px;border:2px solid transparent;border-radius:3px;
+}
+.nav a:hover{background:var(--yellow);border-color:var(--ink);color:var(--ink)}
+
+/* ---------- settings bar (differentiation controls) ---------- */
+.settings{background:var(--ink);color:var(--card);border-bottom:var(--line)}
+.settings-in{max-width:1120px;margin:0 auto;padding:12px var(--pad);display:flex;gap:14px 22px;align-items:center;flex-wrap:wrap}
+.settings p{margin:0;font-size:calc(14px * var(--fs));max-width:52ch;color:#EFEBFF}
+.seg{display:flex;border:2px solid var(--card);border-radius:4px;overflow:hidden;flex:none}
+.seg button{
+  font-family:var(--mono);font-size:calc(12px * var(--fs));letter-spacing:.06em;text-transform:uppercase;
+  background:transparent;color:var(--card);border:0;padding:9px 13px;cursor:pointer;
+}
+.seg button + button{border-left:2px solid var(--card)}
+.seg button[aria-pressed="true"]{background:var(--yellow);color:var(--ink);font-weight:500}
+.seg button:hover{background:var(--red);color:#fff}
+.seg button[aria-pressed="true"]:hover{background:var(--yellow);color:var(--ink)}
+.toggle-text{
+  font-family:var(--mono);font-size:calc(12px * var(--fs));letter-spacing:.06em;text-transform:uppercase;
+  background:transparent;color:var(--card);border:2px solid var(--card);border-radius:4px;padding:9px 13px;cursor:pointer;
+}
+.toggle-text[aria-pressed="true"]{background:var(--card);color:var(--ink)}
+
+/* ---------- track-specific content ---------- */
+.for-support,.for-stretch{display:none}
+body[data-track="support"] .for-support{display:block}
+body[data-track="stretch"] .for-stretch{display:block}
+.track-note{
+  border-left:6px solid var(--blue);background:var(--lilac);
+  padding:14px 16px;margin:14px 0 0;border-radius:0 4px 4px 0;font-size:.95em;
+}
+.for-stretch.track-note{border-left-color:var(--red);background:#FFE6E2}
+@keyframes flashin{from{background:var(--yellow);transform:translateY(-4px)}to{background:inherit;transform:none}}
+.track-note.flash{animation:flashin .7s ease}
+@media (prefers-reduced-motion:reduce){.track-note.flash{animation:none}}
+.track-note strong{font-family:var(--mono);font-size:calc(12px * var(--fs));letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(38px,7vw,74px) 0 clamp(30px,5vw,54px)}
+.hero h1{position:relative;display:inline-block;max-width:15ch}
+.hero h1 .ghost{
+  position:absolute;left:5px;top:5px;color:var(--red);z-index:-1;
+  -webkit-user-select:none;user-select:none;
+}
+.hero-lede{font-size:calc(clamp(18px,2.2vw,22px) * var(--fs));max-width:52ch;margin-top:18px}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.chip{
+  font-family:var(--mono);font-size:calc(12px * var(--fs));letter-spacing:.06em;text-transform:uppercase;
+  border:var(--line);background:var(--card);padding:7px 12px;border-radius:3px;
+}
+.chip.hot{background:var(--yellow)}
+
+/* ---------- FILM STRIP (signature element) ---------- */
+.strip-block{margin-top:clamp(30px,5vw,48px)}
+.strip{
+  border:var(--line);background:var(--ink);padding:16px 12px;border-radius:4px;
+  box-shadow:var(--pop);overflow-x:auto;
+}
+.sprockets{display:flex;gap:10px;padding:0 2px 10px}
+.sprockets.bottom{padding:10px 2px 0}
+.sprockets i{display:block;width:22px;height:9px;background:var(--paper);border-radius:2px;flex:none;opacity:.85}
+.frames{display:flex;gap:12px;min-width:620px}
+.frame-btn{
+  flex:1;background:var(--card);border:2px solid var(--card);border-radius:3px;padding:0;
+  cursor:pointer;text-align:left;font-family:inherit;color:inherit;overflow:hidden;
+  transition:transform .18s ease, border-color .18s ease;
+}
+.frame-btn:hover{transform:translateY(-4px)}
+.frame-btn[aria-selected="true"]{border-color:var(--yellow);transform:translateY(-4px)}
+.frame-btn svg{display:block;width:100%;height:auto;background:var(--lilac)}
+.frame-cap{
+  border-top:2px solid var(--ink);padding:8px 10px;background:var(--card);
+  font-family:var(--mono);font-size:calc(11.5px * var(--fs));letter-spacing:.08em;text-transform:uppercase;
+}
+.frame-btn[aria-selected="true"] .frame-cap{background:var(--yellow)}
+.strip-read{
+  border:var(--line);border-top:0;background:var(--card);padding:18px 20px;border-radius:0 0 4px 4px;
+  margin:0 4px;box-shadow:var(--pop);
+}
+.strip-read h3{margin-bottom:6px}
+.strip-read p{margin:0;max-width:62ch}
+
+/* ---------- sections ---------- */
+.sect{padding:clamp(44px,7vw,84px) 0;border-top:var(--line)}
+.sect-head{max-width:60ch;margin-bottom:clamp(26px,4vw,42px)}
+.sect-head h2{position:relative;display:inline-block}
+.sect-head h2 .ghost{position:absolute;left:4px;top:4px;color:var(--red);z-index:-1;-webkit-user-select:none;user-select:none}
+.sect-head p{font-size:1.06em;margin-top:10px}
+
+/* ---------- generic panel ---------- */
+.panel{background:var(--card);border:var(--line);border-radius:4px;padding:var(--pad)}
+.panel-pop{box-shadow:var(--pop)}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+
+/* ---------- brief ---------- */
+.brief-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.stat{border:var(--line);background:var(--card);border-radius:4px;padding:18px 20px}
+.stat .num{font-family:var(--display);font-size:calc(40px * var(--fs));font-weight:800;line-height:1;display:block}
+.stat .lab{font-family:var(--mono);font-size:calc(12px * var(--fs));letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.checklist{list-style:none;padding:0;margin:0}
+.checklist li{position:relative;padding:0 0 12px 34px;margin:0}
+.checklist li::before{
+  content:"";position:absolute;left:0;top:3px;width:20px;height:20px;
+  border:var(--line);border-radius:3px;background:var(--yellow);
+}
+.checklist li::after{
+  content:"";position:absolute;left:5px;top:8px;width:10px;height:5px;
+  border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(-45deg);
+}
+.timeline{list-style:none;padding:0;margin:0;counter-reset:wk}
+.timeline li{
+  counter-increment:wk;position:relative;padding:0 0 20px 52px;border-left:2px dashed var(--ink);margin-left:16px;
+}
+.timeline li:last-child{border-left-color:transparent}
+.timeline li::before{
+  content:"W" counter(wk);position:absolute;left:-19px;top:0;width:36px;height:36px;
+  background:var(--blue);color:#fff;border:var(--line);border-radius:50%;
+  display:grid;place-items:center;font-family:var(--mono);font-size:calc(12px * var(--fs));
+}
+.timeline h4{margin-bottom:2px}
+.timeline p{margin:0;font-size:.95em}
+
+/* ---------- resources ---------- */
+.res{display:flex;flex-direction:column;background:var(--card);border:var(--line);border-radius:4px;overflow:hidden;box-shadow:var(--pop)}
+.res-top{border-bottom:var(--line);background:var(--lilac)}
+.res-top.blue{background:var(--blue)}
+.res-top.red{background:var(--red)}
+.res-top.yellow{background:var(--yellow)}
+.res-embed{aspect-ratio:16/9;display:block;width:100%;border:0}
+.res-art{display:block;width:100%;height:auto}
+.res-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.res-body p{margin:0}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap}
+.tag{
+  font-family:var(--mono);font-size:calc(11px * var(--fs));letter-spacing:.08em;text-transform:uppercase;
+  border:2px solid var(--ink);border-radius:3px;padding:3px 8px;background:var(--paper);
+}
+.tag.media{background:var(--yellow)}
+.tag.time{background:var(--card)}
+.do-this{border-top:2px dashed var(--ink);padding-top:12px;margin-top:auto}
+.do-this h4{margin-bottom:6px;font-family:var(--mono);font-size:calc(11.5px * var(--fs));letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--ink-soft)}
+.do-this ol{margin:0;padding-left:20px;font-size:.95em}
+.do-this ol li{margin-bottom:5px}
+
+/* ---------- buttons ---------- */
+.btn{
+  font-family:var(--mono);font-size:calc(13px * var(--fs));letter-spacing:.05em;text-transform:uppercase;
+  border:var(--line);background:var(--card);color:var(--ink);border-radius:4px;
+  padding:11px 16px;cursor:pointer;box-shadow:var(--pop-sm);text-decoration:none;display:inline-block;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink);color:var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn-go{background:var(--blue);color:#fff}
+.btn-go:hover{color:#fff}
+.btn-hot{background:var(--yellow)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* ---------- activity shell ---------- */
+.act{border:var(--line);border-radius:4px;background:var(--card);box-shadow:var(--pop);margin-bottom:34px;overflow:hidden}
+.act-head{padding:var(--pad);border-bottom:var(--line);background:var(--paper)}
+.act-head h3{margin-bottom:6px}
+.act-head p{margin:0;max-width:66ch}
+.act-body{padding:var(--pad)}
+.act-num{
+  font-family:var(--mono);font-size:calc(12px * var(--fs));letter-spacing:.12em;text-transform:uppercase;color:var(--red);
+  display:block;margin-bottom:8px;
+}
+
+/* ---------- activity 1: arc builder ---------- */
+.arc-tray{display:flex;gap:10px;flex-wrap:wrap;padding:16px;border:2px dashed var(--ink);border-radius:4px;background:var(--paper);min-height:76px;align-content:flex-start}
+.arc-tray:empty::after{content:"All events placed — hit Check my arc.";font-family:var(--mono);font-size:calc(12px * var(--fs));color:var(--ink-soft)}
+.event{
+  border:var(--line);background:var(--yellow);border-radius:4px;padding:9px 13px;cursor:grab;
+  font-size:.95em;max-width:250px;box-shadow:var(--pop-sm);font-family:inherit;color:inherit;text-align:left;
+}
+.event:hover{background:#FFE08A}
+.event.picked{background:var(--blue);color:#fff;box-shadow:none;transform:translate(3px,3px)}
+.event.dragging{opacity:.45}
+.arc-zones{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:22px}
+.zone{
+  border:var(--line);border-radius:4px;background:var(--paper);padding:12px;min-height:150px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.zone-lab{font-family:var(--mono);font-size:calc(11.5px * var(--fs));letter-spacing:.08em;text-transform:uppercase}
+.zone-hint{font-size:.85em;color:var(--ink-soft);margin:0}
+.zone.over{background:var(--lilac);border-style:dashed}
+.zone.right{background:#D8F5E4}
+.zone.wrong{background:#FFE0DC}
+.zone .event{cursor:pointer;max-width:none;width:100%}
+.zone-fb{font-size:.86em;margin:0;font-weight:700}
+.arc-score{
+  margin-top:18px;padding:14px 16px;border:var(--line);border-radius:4px;background:var(--lilac);display:none;
+}
+.arc-score.show{display:block}
+
+/* ---------- activity 2: storyboard ---------- */
+.sb-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.sb-panel{border:var(--line);border-radius:4px;background:var(--paper);overflow:hidden}
+.sb-top{background:var(--ink);color:var(--card);padding:7px 12px;font-family:var(--mono);font-size:calc(11.5px * var(--fs));letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.sb-top .done{color:var(--yellow)}
+.sb-in{padding:12px;display:flex;flex-direction:column;gap:10px}
+.field label{display:block;font-family:var(--mono);font-size:calc(11px * var(--fs));letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px}
+.field input,.field select,.field textarea{
+  width:100%;font-family:var(--body);font-size:calc(15px * var(--fs));padding:8px 10px;
+  border:2px solid var(--ink);border-radius:3px;background:var(--card);color:var(--ink);
+}
+.field textarea{resize:vertical;min-height:58px}
+.starter{font-size:.85em;color:var(--ink-soft);margin:4px 0 0;font-style:italic}
+.meter{height:16px;border:var(--line);border-radius:3px;background:var(--paper);overflow:hidden;margin:4px 0 14px}
+.meter i{display:block;height:100%;background:var(--blue);width:0%;transition:width .3s ease}
+.meter-lab{font-family:var(--mono);font-size:calc(12px * var(--fs));letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px}
+
+/* ---------- activity 3: mode check ---------- */
+.q{border:var(--line);border-radius:4px;background:var(--paper);padding:16px 18px;margin-bottom:14px}
+.q h4{margin-bottom:10px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{
+  text-align:left;border:var(--line);background:var(--card);border-radius:4px;padding:11px 14px;
+  cursor:pointer;font-family:inherit;font-size:.97em;color:inherit;
+}
+.opt:hover{background:var(--yellow)}
+.opt.good{background:#D8F5E4}
+.opt.bad{background:#FFE0DC}
+.opt[disabled]{cursor:default}
+.fb{margin:12px 0 0;padding:11px 14px;border-left:6px solid var(--blue);background:var(--lilac);font-size:.95em;display:none;border-radius:0 4px 4px 0}
+.fb.show{display:block}
+.tally{border:var(--line);border-radius:4px;background:var(--yellow);padding:16px 18px;margin-top:6px;display:none}
+.tally.show{display:block}
+
+/* ---------- help centre ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:-2px;position:relative;z-index:2}
+.tab{
+  font-family:var(--mono);font-size:calc(12.5px * var(--fs));letter-spacing:.05em;text-transform:uppercase;
+  border:var(--line);border-bottom-color:var(--ink);background:var(--paper);padding:11px 15px;
+  border-radius:4px 4px 0 0;cursor:pointer;color:var(--ink);
+}
+.tab[aria-selected="true"]{background:var(--card);border-bottom-color:var(--card);font-weight:500}
+.tabpanel{border:var(--line);border-radius:0 4px 4px 4px;background:var(--card);padding:var(--pad);box-shadow:var(--pop)}
+.tabpanel[hidden]{display:none}
+.linklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.linklist a{
+  display:block;border:var(--line);border-radius:4px;padding:12px 14px;background:var(--paper);
+  text-decoration:none;color:var(--ink);
+}
+.linklist a:hover{background:var(--yellow);color:var(--ink)}
+.linklist span{display:block;font-size:.88em;color:var(--ink-soft)}
+.linklist a:hover span{color:var(--ink)}
+details.faq{border:var(--line);border-radius:4px;background:var(--card);margin-bottom:10px;overflow:hidden}
+details.faq summary{
+  cursor:pointer;padding:13px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-family:var(--mono);font-size:calc(22px * var(--fs));line-height:1;flex:none}
+details.faq[open] summary{background:var(--yellow);border-bottom:var(--line)}
+details.faq[open] summary::after{content:"–"}
+details.faq .faq-in{padding:14px 16px}
+details.faq .faq-in p:last-child{margin-bottom:0}
+.ladder{list-style:none;counter-reset:step;padding:0;margin:0;display:grid;gap:12px}
+.ladder li{counter-increment:step;display:flex;gap:14px;align-items:flex-start}
+.ladder li::before{
+  content:counter(step);flex:none;width:34px;height:34px;background:var(--red);color:#fff;
+  border:var(--line);border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:calc(14px * var(--fs));
+}
+
+/* ---------- footer ---------- */
+.foot{border-top:var(--line);background:var(--ink);color:#EFEBFF;padding:44px 0 34px}
+.foot a{color:var(--yellow)}
+.foot a:hover{color:#fff}
+.foot .grid{align-items:start}
+.foot h4{color:#fff;font-family:var(--mono);font-size:calc(12px * var(--fs));letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.foot p,.foot li{font-size:.92em}
+.foot ul{padding-left:18px;margin:0}
+.credit{margin-top:30px;padding-top:18px;border-top:1px solid #3B3B60;font-family:var(--mono);font-size:calc(11.5px * var(--fs));letter-spacing:.05em}
+
+/* ---------- print (storyboard export) ---------- */
+@media print{
+  body{background:#fff}
+  .topbar,.settings,.hero,.sect:not(#print-target),.foot,.btnrow,.act-head,.tabs{display:none !important}
+  body.printing > *:not(#printarea){display:none !important}
+  #printarea{display:block !important}
+}
+#printarea{display:none}
+#printarea table{width:100%;border-collapse:collapse;font-size:12px}
+#printarea th,#printarea td{border:1px solid #000;padding:6px;vertical-align:top;text-align:left}
+#printarea h2{font-size:20px}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+
+@media (max-width:640px){
+  .nav{width:100%;margin-left:0}
+  .strip{padding:12px 8px}
+  .frames{min-width:520px}
+}
+</style>
+</head>
+<body data-track="core">
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- ============ HEADER ============ -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>Story Lab</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#brief">The brief</a>
+      <a href="#learn">Learn it</a>
+      <a href="#make">Plan it</a>
+      <a href="#help">Help Centre</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ DIFFERENTIATION CONTROLS ============ -->
+<div class="settings">
+  <div class="settings-in">
+    <p><strong>Pick your track.</strong> <span id="trackStatus" role="status">Standard tasks. Switch any time — extra help and challenge tasks appear across the whole site.</span></p>
+    <div class="seg" role="group" aria-label="Choose your learning track">
+      <button type="button" data-track="support" aria-pressed="false">Extra help</button>
+      <button type="button" data-track="core" aria-pressed="true">Standard</button>
+      <button type="button" data-track="stretch" aria-pressed="false">Challenge me</button>
+    </div>
+    <button type="button" class="toggle-text" id="bigText" aria-pressed="false">Bigger text</button>
+  </div>
+</div>
+
+<main id="main">
+<a id="top"></a>
+
+<!-- ============ HERO ============ -->
+<section class="hero wrap">
+  <span class="eyebrow">Year 7 English &middot; Creative technologies project</span>
+  <h1><span class="ghost" aria-hidden="true">Tell it in more than words.</span>Tell it in more than words.</h1>
+  <p class="hero-lede">You're making a short digital story that uses writing, images, sound and design together. Everything you need — the brief, the resources, the planning tools and the fix-it help — lives on this page.</p>
+  <div class="hero-meta">
+    <span class="chip hot">4 weeks</span>
+    <span class="chip">90–120 seconds finished</span>
+    <span class="chip">Canva &middot; Adobe Express &middot; Book Creator</span>
+    <span class="chip">Made for a real audience</span>
+  </div>
+
+  <div class="for-support track-note" style="max-width:56ch">
+    <strong>Start here</strong>
+    You're on the extra help track. Look for a blue box like this one in every section — it breaks the task into smaller steps, and the storyboard planner will give you sentence starters. Nothing here is worth fewer marks.
+  </div>
+  <div class="for-stretch track-note" style="max-width:56ch">
+    <strong>Push further</strong>
+    You're on the challenge track. Look for a red box like this one in every section — it adds an extra demand to each task. Take these on once the core version is working, not instead of it.
+  </div>
+
+  <!-- SIGNATURE: the film strip -->
+  <div class="strip-block">
+    <span class="eyebrow">How the project runs — click a frame</span>
+    <div class="strip">
+      <div class="sprockets" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="frames" role="tablist" aria-label="Project stages">
+
+        <button class="frame-btn" role="tab" id="tab-f1" aria-controls="strip-read" aria-selected="true" data-stage="1">
+          <svg viewBox="0 0 200 130" role="img" aria-label="Illustration: sticky notes and a pencil">
+            <rect x="0" y="0" width="200" height="130" fill="#DDD8FF"/>
+            <rect x="24" y="30" width="46" height="38" fill="#FFC93C" stroke="#171730" stroke-width="3"/>
+            <rect x="78" y="24" width="46" height="38" fill="#FFFDF7" stroke="#171730" stroke-width="3"/>
+            <rect x="52" y="74" width="46" height="38" fill="#F0503F" stroke="#171730" stroke-width="3"/>
+            <line x1="32" y1="44" x2="60" y2="44" stroke="#171730" stroke-width="3"/>
+            <line x1="32" y1="54" x2="52" y2="54" stroke="#171730" stroke-width="3"/>
+            <line x1="86" y1="38" x2="114" y2="38" stroke="#171730" stroke-width="3"/>
+            <path d="M140 96 L172 40 L182 46 L150 102 Z" fill="#2E43D9" stroke="#171730" stroke-width="3"/>
+            <path d="M140 96 L150 102 L138 106 Z" fill="#171730"/>
+          </svg>
+          <span class="frame-cap">01 &nbsp;Plan</span>
+        </button>
+
+        <button class="frame-btn" role="tab" id="tab-f2" aria-controls="strip-read" aria-selected="false" data-stage="2">
+          <svg viewBox="0 0 200 130" role="img" aria-label="Illustration: a speech bubble full of writing">
+            <rect x="0" y="0" width="200" height="130" fill="#DDD8FF"/>
+            <path d="M26 24 H174 V88 H86 L58 112 V88 H26 Z" fill="#FFFDF7" stroke="#171730" stroke-width="3"/>
+            <line x1="44" y1="44" x2="156" y2="44" stroke="#171730" stroke-width="4"/>
+            <line x1="44" y1="58" x2="140" y2="58" stroke="#171730" stroke-width="4"/>
+            <line x1="44" y1="72" x2="108" y2="72" stroke="#F0503F" stroke-width="4"/>
+          </svg>
+          <span class="frame-cap">02 &nbsp;Draft</span>
+        </button>
+
+        <button class="frame-btn" role="tab" id="tab-f3" aria-controls="strip-read" aria-selected="false" data-stage="3">
+          <svg viewBox="0 0 200 130" role="img" aria-label="Illustration: a screen with layers and a sound wave">
+            <rect x="0" y="0" width="200" height="130" fill="#DDD8FF"/>
+            <rect x="22" y="22" width="120" height="76" fill="#FFFDF7" stroke="#171730" stroke-width="3"/>
+            <rect x="34" y="34" width="52" height="34" fill="#FFC93C" stroke="#171730" stroke-width="3"/>
+            <rect x="96" y="48" width="34" height="34" fill="#F0503F" stroke="#171730" stroke-width="3"/>
+            <line x1="80" y1="98" x2="80" y2="110" stroke="#171730" stroke-width="3"/>
+            <line x1="52" y1="110" x2="108" y2="110" stroke="#171730" stroke-width="3"/>
+            <g stroke="#2E43D9" stroke-width="5" stroke-linecap="round">
+              <line x1="156" y1="52" x2="156" y2="72"/><line x1="168" y1="38" x2="168" y2="86"/><line x1="180" y1="48" x2="180" y2="76"/>
+            </g>
+          </svg>
+          <span class="frame-cap">03 &nbsp;Make</span>
+        </button>
+
+        <button class="frame-btn" role="tab" id="tab-f4" aria-controls="strip-read" aria-selected="false" data-stage="4">
+          <svg viewBox="0 0 200 130" role="img" aria-label="Illustration: a play button facing an audience">
+            <rect x="0" y="0" width="200" height="130" fill="#DDD8FF"/>
+            <circle cx="76" cy="58" r="34" fill="#FFC93C" stroke="#171730" stroke-width="3"/>
+            <path d="M66 42 L96 58 L66 74 Z" fill="#171730"/>
+            <circle cx="140" cy="40" r="12" fill="#FFFDF7" stroke="#171730" stroke-width="3"/>
+            <circle cx="168" cy="58" r="12" fill="#F0503F" stroke="#171730" stroke-width="3"/>
+            <circle cx="140" cy="78" r="12" fill="#FFFDF7" stroke="#171730" stroke-width="3"/>
+            <line x1="30" y1="104" x2="176" y2="104" stroke="#171730" stroke-width="3"/>
+          </svg>
+          <span class="frame-cap">04 &nbsp;Share</span>
+        </button>
+
+      </div>
+      <div class="sprockets bottom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="strip-read" id="strip-read" role="tabpanel" aria-labelledby="tab-f1" tabindex="0">
+      <h3 id="stage-title">Week 1 — Plan</h3>
+      <p id="stage-text">Choose your story idea and decide who it's for. Build the shape of the story before you touch a design tool: who wants what, what gets in the way, and what changes by the end. Finish the week with a completed story arc and a six-panel storyboard.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE BRIEF ============ -->
+<section class="sect" id="brief">
+  <div class="wrap">
+    <div class="sect-head">
+      <span class="eyebrow">Part one</span>
+      <h2><span class="ghost" aria-hidden="true">Your brief</span>Your brief</h2>
+      <p>Read this first, and come back to it whenever you're not sure whether you're on track. This is the same task sheet your teacher marks from.</p>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:26px">
+      <div class="panel panel-pop">
+        <h3>What you're making</h3>
+        <p>An <strong>original short multimodal narrative</strong> — a story told through more than one mode at once. You'll combine written language, images, sound and visual design so that each mode does a job the others can't.</p>
+        <p>Build it in <strong>Canva</strong>, <strong>Adobe Express</strong> or <strong>Book Creator</strong>. Your finished story runs <strong>90–120 seconds</strong> to watch, or <strong>8–12 pages</strong> to read.</p>
+        <p>You choose the genre. You choose the audience. What you don't get to choose is whether the story has a shape — it needs one.</p>
+        <div class="for-support track-note">
+          <strong>Start here</strong>
+          Not sure what "multimodal" means? It just means <em>more than one channel at once</em>. A picture book is multimodal: words and pictures work together. A TikTok is multimodal: footage, captions, music and voice. You're making one of these, on purpose, for a reason.
+        </div>
+        <div class="for-stretch track-note">
+          <strong>Push further</strong>
+          Try a non-linear structure — open at the climax, or tell the story through fragments (messages, notices, recordings) rather than straight narration. If you do, your reflection must explain how you kept the reader oriented.
+        </div>
+      </div>
+
+      <div class="panel panel-pop">
+        <h3>Who it's for</h3>
+        <p>Every choice you make gets judged against your audience, so pick one early and write it down. Some options:</p>
+        <ul>
+          <li>Year 3–4 students at a local primary school</li>
+          <li>People your own age scrolling on a phone</li>
+          <li>Visitors to a museum or library display</li>
+          <li>Families at a school open night</li>
+        </ul>
+        <p>Then keep asking: <em>would this font, this sound, this sentence work for them?</em></p>
+        <div class="for-stretch track-note">
+          <strong>Push further</strong>
+          Design for two audiences at once — a surface story a younger reader enjoys, and a second layer an older reader notices. Name both in your reflection.
+        </div>
+      </div>
+    </div>
+
+    <div class="brief-grid" style="margin-bottom:26px">
+      <div class="stat"><span class="num">90s</span><span class="lab">Minimum length</span></div>
+      <div class="stat"><span class="num">4</span><span class="lab">Modes to combine</span></div>
+      <div class="stat"><span class="num">6</span><span class="lab">Storyboard panels</span></div>
+      <div class="stat"><span class="num">1</span><span class="lab">Named audience</span></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="panel">
+        <h3>How it runs</h3>
+        <ol class="timeline">
+          <li><h4>Plan</h4><p>Lock your idea and audience. Build your story arc. Complete your six-panel storyboard.</p></li>
+          <li><h4>Draft</h4><p>Write the words. Gather or make your images. Record or choose your sound. Nothing is final yet.</p></li>
+          <li><h4>Make</h4><p>Build it in your chosen tool. Get one round of feedback from a classmate and change something because of it.</p></li>
+          <li><h4>Share</h4><p>Publish, submit your link, and write a 250-word reflection on your design decisions.</p></li>
+        </ol>
+      </div>
+
+      <div class="panel">
+        <h3>What a strong story does</h3>
+        <p style="font-size:.95em;color:var(--ink-soft)">Check yourself against this before you submit.</p>
+        <ul class="checklist">
+          <li>The narrative has a clear arc — something changes between the first panel and the last.</li>
+          <li>At least one character is developed enough that the audience cares what happens to them.</li>
+          <li>Images, sound and text each do a <em>different</em> job — none of them just repeats another.</li>
+          <li>Design choices (colour, font, pace, layout) match the mood and the audience.</li>
+          <li>Text is edited: spelling, punctuation and sentence control are under your command.</li>
+          <li>It is accessible — readable contrast, alt text on images, captions on any speech.</li>
+          <li>Any image, sound or font you didn't make is credited, and you had the right to use it.</li>
+        </ul>
+        <div class="for-support track-note">
+          <strong>Start here</strong>
+          Aim at the first four points. Get those solid and you have a working story. Bring the last three to your teacher in Week 3 and go through them together.
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top:22px;font-size:.93em;color:var(--ink-soft);max-width:70ch">This task is assessed against the Year 7 English achievement standard in the Australian Curriculum V9, which asks students to create written and multimodal texts, including literary texts, for different purposes and audiences. <a href="https://v9.australiancurriculum.edu.au/f-10-curriculum/learning-areas/english/year-7" target="_blank" rel="noopener">Read the Year 7 English curriculum</a>.</p>
+  </div>
+</section>
+
+<!-- ============ CURATED RESOURCES ============ -->
+<section class="sect" id="learn">
+  <div class="wrap">
+    <div class="sect-head">
+      <span class="eyebrow">Part two &middot; Three ways in</span>
+      <h2><span class="ghost" aria-hidden="true">Learn it</span>Learn it</h2>
+      <p>Three resources on how stories are built — one to watch, one to listen to, one to read. They cover the same ideas in different ways on purpose. Start with whichever suits you, then try a second one.</p>
+    </div>
+
+    <div class="grid g3">
+
+      <!-- RESOURCE 1: VIDEO -->
+      <article class="res">
+        <div class="res-top">
+          <iframe class="res-embed" src="https://www.youtube-nocookie.com/embed/Hhk4N9A0oCA" title="TED-Ed: What makes a hero? by Matthew Winkler" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="res-body">
+          <div class="tagrow">
+            <span class="tag media">Video</span><span class="tag time">4 min</span><span class="tag">Story shape</span>
+          </div>
+          <h3 style="margin:4px 0 0">What makes a hero?</h3>
+          <p style="font-size:.9em;color:var(--ink-soft)">TED-Ed &middot; Matthew Winkler, animated by Kirill Yeretsky</p>
+          <p>An animated walk through the hero's journey — the pattern sitting underneath everything from ancient myths to <em>Harry Potter</em>. Useful because it shows you a story <em>skeleton</em> you can hang your own idea on.</p>
+          <div class="do-this">
+            <h4>Do this while you watch</h4>
+            <ol>
+              <li>Pause at each stage and write it down in three words.</li>
+              <li>Pick a film you know well and map it onto the same stages.</li>
+              <li>Mark the one stage your own idea is missing.</li>
+            </ol>
+          </div>
+          <div class="for-support track-note">
+            <strong>Start here</strong>
+            Turn captions on (the CC button) and watch it twice — once straight through, once pausing to write. You are not expected to catch it all the first time.
+          </div>
+          <div class="for-stretch track-note">
+            <strong>Push further</strong>
+            Find a story that <em>refuses</em> this pattern. What does it do instead, and what does it gain by breaking the shape?
+          </div>
+          <a class="btn btn-go" href="https://ed.ted.com/lessons/what-makes-a-hero-matthew-winkler" target="_blank" rel="noopener">Full lesson on TED-Ed</a>
+        </div>
+      </article>
+
+      <!-- RESOURCE 2: PODCAST -->
+      <article class="res">
+        <div class="res-top blue">
+          <svg class="res-art" viewBox="0 0 320 180" role="img" aria-label="Illustration: a microphone with sound waves">
+            <rect width="320" height="180" fill="#2E43D9"/>
+            <g stroke="#FFC93C" stroke-width="8" stroke-linecap="round" opacity=".9">
+              <line x1="44" y1="70" x2="44" y2="110"/><line x1="68" y1="52" x2="68" y2="128"/><line x1="92" y1="76" x2="92" y2="104"/>
+              <line x1="228" y1="76" x2="228" y2="104"/><line x1="252" y1="52" x2="252" y2="128"/><line x1="276" y1="70" x2="276" y2="110"/>
+            </g>
+            <rect x="140" y="36" width="40" height="70" rx="20" fill="#FFFDF7" stroke="#171730" stroke-width="4"/>
+            <path d="M124 92 a36 36 0 0 0 72 0" fill="none" stroke="#171730" stroke-width="4"/>
+            <line x1="160" y1="128" x2="160" y2="146" stroke="#171730" stroke-width="4"/>
+            <line x1="136" y1="146" x2="184" y2="146" stroke="#171730" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="res-body">
+          <div class="tagrow">
+            <span class="tag media">Podcast</span><span class="tag time">10 min/ep</span><span class="tag">Voice &amp; sound</span>
+          </div>
+          <h3 style="margin:4px 0 0">Fierce Girls</h3>
+          <p style="font-size:.9em;color:var(--ink-soft)">ABC listen &middot; Australian true stories, many narrated by kids</p>
+          <p>Short true stories told entirely through sound. Listen for <em>how</em> they hold your attention with no pictures at all: pace, pauses, music underneath, the way a narrator leans on one word. Steal those techniques for your own soundtrack.</p>
+          <div class="do-this">
+            <h4>Listen for three things</h4>
+            <ol>
+              <li>Where does the music change, and why there?</li>
+              <li>Where does the narrator slow down or go quiet?</li>
+              <li>What does the sound tell you that words don't?</li>
+            </ol>
+          </div>
+          <div class="for-support track-note">
+            <strong>Start here</strong>
+            Every episode has a written transcript on the page. Read along while you listen — it makes the pacing much easier to hear.
+          </div>
+          <div class="for-stretch track-note">
+            <strong>Push further</strong>
+            Re-record 30 seconds of one episode in your own voice, making one deliberate change to pace or emphasis. What does the change do to the meaning?
+          </div>
+          <a class="btn btn-go" href="https://www.abc.net.au/listen/programs/fierce-girls" target="_blank" rel="noopener">Listen on ABC listen</a>
+        </div>
+      </article>
+
+      <!-- RESOURCE 3: ARTICLE -->
+      <article class="res">
+        <div class="res-top yellow">
+          <svg class="res-art" viewBox="0 0 320 180" role="img" aria-label="Diagram: the five-part story arc rising to a climax then falling">
+            <rect width="320" height="180" fill="#FFC93C"/>
+            <path d="M26 148 L100 148 L176 42 L246 148 L296 148" fill="none" stroke="#171730" stroke-width="5" stroke-linejoin="round"/>
+            <circle cx="26" cy="148" r="8" fill="#FFFDF7" stroke="#171730" stroke-width="4"/>
+            <circle cx="100" cy="148" r="8" fill="#FFFDF7" stroke="#171730" stroke-width="4"/>
+            <circle cx="176" cy="42" r="11" fill="#F0503F" stroke="#171730" stroke-width="4"/>
+            <circle cx="246" cy="148" r="8" fill="#FFFDF7" stroke="#171730" stroke-width="4"/>
+            <circle cx="296" cy="148" r="8" fill="#FFFDF7" stroke="#171730" stroke-width="4"/>
+            <line x1="18" y1="163" x2="302" y2="163" stroke="#171730" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="res-body">
+          <div class="tagrow">
+            <span class="tag media">Article</span><span class="tag time">8 min read</span><span class="tag">Plot structure</span>
+          </div>
+          <h3 style="margin:4px 0 0">What is plot structure?</h3>
+          <p style="font-size:.9em;color:var(--ink-soft)">Reedsy Blog &middot; a guide written for working writers</p>
+          <p>Breaks the five stages — exposition, rising action, climax, falling action, resolution — down with examples from books you've read. This is the article to open when your story feels like "and then, and then, and then".</p>
+          <div class="do-this">
+            <h4>Read it with a pen</h4>
+            <ol>
+              <li>Write a one-line definition of each of the five stages.</li>
+              <li>Find the paragraph explaining what a climax actually is.</li>
+              <li>Draw the arc for <em>your</em> idea and label all five points.</li>
+            </ol>
+          </div>
+          <div class="for-support track-note">
+            <strong>Start here</strong>
+            Read only the section with the diagram. Five stages: things are normal → a problem grows → the worst moment → things settle → a new normal. That's the whole idea.
+          </div>
+          <div class="for-stretch track-note">
+            <strong>Push further</strong>
+            Compare the five-stage arc with the Hero's Journey from the video. Where do they overlap? Which one fits your idea better, and why?
+          </div>
+          <a class="btn btn-go" href="https://blog.reedsy.com/guide/plot/structure/" target="_blank" rel="noopener">Read the article</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACTIVITIES ============ -->
+<section class="sect" id="make">
+  <div class="wrap">
+    <div class="sect-head">
+      <span class="eyebrow">Part three &middot; Three tools</span>
+      <h2><span class="ghost" aria-hidden="true">Plan it</span>Plan it</h2>
+      <p>Work through these in order. Each one produces something you'll actually use when you start building — don't open Canva until you've finished all three.</p>
+    </div>
+
+    <!-- ACTIVITY 1 -->
+    <div class="act">
+      <div class="act-head">
+        <span class="act-num">Activity 01 &middot; 10 minutes</span>
+        <h3>Story Arc Builder</h3>
+        <p>Five events from a story, out of order. Drag each one to where it belongs on the arc — or click an event, then click a stage, if you'd rather not drag.</p>
+      </div>
+      <div class="act-body">
+        <p class="eyebrow" style="margin-bottom:8px">Events to place</p>
+        <div class="arc-tray" id="tray"></div>
+
+        <div class="arc-zones" id="zones">
+          <div class="zone" data-zone="0"><span class="zone-lab">Exposition</span><p class="zone-hint">Who, where, and what normal looks like.</p></div>
+          <div class="zone" data-zone="1"><span class="zone-lab">Rising action</span><p class="zone-hint">The problem grows. Tension builds.</p></div>
+          <div class="zone" data-zone="2"><span class="zone-lab">Climax</span><p class="zone-hint">The turning point. No going back.</p></div>
+          <div class="zone" data-zone="3"><span class="zone-lab">Falling action</span><p class="zone-hint">Consequences of the turning point.</p></div>
+          <div class="zone" data-zone="4"><span class="zone-lab">Resolution</span><p class="zone-hint">The new normal.</p></div>
+        </div>
+
+        <div class="arc-score" id="arcScore" role="status"></div>
+
+        <div class="btnrow">
+          <button class="btn btn-go" id="arcCheck">Check my arc</button>
+          <button class="btn" id="arcReset">Start again</button>
+          <button class="btn btn-hot" id="arcSwap">Try a different story</button>
+        </div>
+
+        <div class="for-support track-note">
+          <strong>Start here</strong>
+          Find the two easy ones first: which event <em>has</em> to happen first, and which one <em>has</em> to happen last? Place those, then the middle three get much easier.
+        </div>
+        <div class="for-stretch track-note">
+          <strong>Push further</strong>
+          Once you've got it right, reorder the same five events into a non-linear telling — climax first, then backfill. Which version has more tension? Write two sentences on why.
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIVITY 2 -->
+    <div class="act" id="print-target">
+      <div class="act-head">
+        <span class="act-num">Activity 02 &middot; 25 minutes</span>
+        <h3>Storyboard Studio</h3>
+        <p>Six panels. For each one, decide what the audience sees, reads and hears. This is the plan you'll build from — finish it before you open any design tool.</p>
+      </div>
+      <div class="act-body">
+        <p class="meter-lab" id="sbLabel">0 of 6 panels planned</p>
+        <div class="meter"><i id="sbMeter"></i></div>
+
+        <div class="sb-grid" id="sbGrid"></div>
+
+        <div class="btnrow">
+          <button class="btn btn-go" id="sbCopy">Copy my storyboard</button>
+          <button class="btn" id="sbPrint">Print my storyboard</button>
+          <button class="btn btn-hot" id="sbExample">Show a worked example</button>
+          <button class="btn" id="sbClear">Clear all panels</button>
+        </div>
+        <p style="font-size:.88em;color:var(--ink-soft);margin-top:12px" role="status" id="sbStatus">Your work stays in this browser tab only — copy or print it before you close the page.</p>
+
+        <div class="for-support track-note">
+          <strong>Start here</strong>
+          Sentence starters appear inside each panel on this track. You don't have to fill every box — get "What we see" done for all six panels first, then go back for sound.
+        </div>
+        <div class="for-stretch track-note">
+          <strong>Push further</strong>
+          Plan a deliberate mismatch: one panel where the sound or the words contradict the image. Irony, dread and humour all live in that gap.
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIVITY 3 -->
+    <div class="act">
+      <div class="act-head">
+        <span class="act-num">Activity 03 &middot; 10 minutes</span>
+        <h3>Which mode carries it?</h3>
+        <p>Five decisions from real projects. There's often more than one workable answer — what matters is knowing <em>why</em> you chose a mode. Pick one and read the feedback.</p>
+      </div>
+      <div class="act-body">
+        <div id="quiz"></div>
+        <div class="tally" id="tally" role="status"></div>
+        <div class="btnrow"><button class="btn" id="quizReset">Try these again</button></div>
+        <div class="for-support track-note">
+          <strong>Start here</strong>
+          Read the feedback on every choice, even wrong ones — the explanation is the point of this activity, not the score.
+        </div>
+        <div class="for-stretch track-note">
+          <strong>Push further</strong>
+          For each question, argue the case for an option you <em>didn't</em> pick. When would it be the better call?
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ HELP CENTRE ============ -->
+<section class="sect" id="help">
+  <div class="wrap">
+    <div class="sect-head">
+      <span class="eyebrow">Part four</span>
+      <h2><span class="ghost" aria-hidden="true">Help Centre</span>Help Centre</h2>
+      <p>Technical trouble is normal and it is not a reflection of your ability. Almost everything that goes wrong in this project is already answered below.</p>
+    </div>
+
+    <h3 style="margin-bottom:12px">Your tool's official help</h3>
+    <div class="tabs" role="tablist" aria-label="Choose your tool">
+      <button class="tab" role="tab" id="t-canva" aria-controls="p-canva" aria-selected="true">Canva</button>
+      <button class="tab" role="tab" id="t-adobe" aria-controls="p-adobe" aria-selected="false">Adobe Express</button>
+      <button class="tab" role="tab" id="t-book" aria-controls="p-book" aria-selected="false">Book Creator</button>
+    </div>
+
+    <div class="tabpanel" id="p-canva" role="tabpanel" aria-labelledby="t-canva" tabindex="0">
+      <ul class="linklist">
+        <li><a href="https://www.canva.com/help/" target="_blank" rel="noopener">Canva Help Centre <span>Search any problem — the fastest place to start</span></a></li>
+        <li><a href="https://www.canva.com/designschool/" target="_blank" rel="noopener">Canva Design School <span>Short free courses on layout, colour and type</span></a></li>
+        <li><a href="https://www.canva.com/education/" target="_blank" rel="noopener">Canva for Education <span>Log in with your school account to unlock everything</span></a></li>
+      </ul>
+      <h4 style="margin-top:20px">Fast fixes</h4>
+      <ul>
+        <li><strong>Recording narration:</strong> use a video-style design, then the record button on the timeline. Record one panel at a time — much easier to redo.</li>
+        <li><strong>Adding alt text:</strong> click an image → the three-dot menu → alt text. Do this for every image before you export.</li>
+        <li><strong>Timing feels rushed:</strong> select a page and set its duration. Two to four seconds per panel is a normal starting point.</li>
+      </ul>
+    </div>
+
+    <div class="tabpanel" id="p-adobe" role="tabpanel" aria-labelledby="t-adobe" tabindex="0" hidden>
+      <ul class="linklist">
+        <li><a href="https://helpx.adobe.com/express/user-guide.html" target="_blank" rel="noopener">Adobe Express User Guide <span>The official step-by-step documentation</span></a></li>
+        <li><a href="https://www.adobe.com/express/learn" target="_blank" rel="noopener">Adobe Express Learn <span>Short video tutorials, most under three minutes</span></a></li>
+      </ul>
+      <h4 style="margin-top:20px">Fast fixes</h4>
+      <ul>
+        <li><strong>Making a video story:</strong> start a video project rather than a graphic — you can't add a timeline to a graphic later.</li>
+        <li><strong>Your voice sounds distant:</strong> hold the device closer and record facing a soft surface. Bare walls create echo.</li>
+        <li><strong>Export:</strong> MP4 for video, PDF for a printable version. Export both — one to submit, one as backup.</li>
+      </ul>
+    </div>
+
+    <div class="tabpanel" id="p-book" role="tabpanel" aria-labelledby="t-book" tabindex="0" hidden>
+      <ul class="linklist">
+        <li><a href="https://bookcreator.com/" target="_blank" rel="noopener">Book Creator <span>Home of the app — support and tutorials are linked from here</span></a></li>
+      </ul>
+      <h4 style="margin-top:20px">Fast fixes</h4>
+      <ul>
+        <li><strong>Best for:</strong> page-based stories where the reader controls the pace, and for adding a read-aloud recording to each page.</li>
+        <li><strong>Recording per page:</strong> use the + menu → record. Keep each recording under 20 seconds so a mistake costs you little.</li>
+        <li><strong>Publishing:</strong> publish online to get a shareable link, then submit that link.</li>
+      </ul>
+    </div>
+
+    <h3 style="margin:34px 0 12px">When something breaks</h3>
+    <details class="faq"><summary>My sound won't record or plays back silent</summary><div class="faq-in">
+      <p>Check three things in order. First, did the browser ask for microphone permission and did you say yes? Look for a small microphone or camera icon in the address bar and allow it. Second, are headphones plugged in — if so, the mic may be the headphone mic, so try unplugging. Third, is the volume on the <em>clip</em> turned down, separately from the device volume?</p>
+      <p>If it still fails, record on a phone using the built-in voice recorder app and upload the file instead. That works every time.</p>
+    </div></details>
+
+    <details class="faq"><summary>My file is too big to upload or submit</summary><div class="faq-in">
+      <p>Export at 720p rather than 1080p — for a 90-second story on a school screen, nobody will see the difference and the file often halves. Also check for images you dropped in at full camera resolution; scaling them down inside the design before export helps a lot.</p>
+      <p>Better still, don't upload the file at all. Publish and submit the share link.</p>
+    </div></details>
+
+    <details class="faq"><summary>My images look blurry or pixelated</summary><div class="faq-in">
+      <p>This almost always means a small image has been stretched larger than its real size. Find the original and re-import it at full size, or search for a larger version. Screenshots of screenshots are the usual culprit.</p>
+      <p>If you can't find a bigger version, redesign that panel so the image sits smaller on a solid background — a small sharp image beats a large soft one.</p>
+    </div></details>
+
+    <details class="faq"><summary>I don't have a device or internet at home</summary><div class="faq-in">
+      <p>You will not be disadvantaged for this. The library is open before school and at lunch with devices and headphones available to borrow. Tell your teacher in Week 1 and you'll be given class time to complete the parts of the project that need a device.</p>
+      <p>You can also plan entirely on paper — the storyboard on this page prints, and a hand-drawn storyboard is worth exactly the same marks as a typed one.</p>
+    </div></details>
+
+    <details class="faq"><summary>I lost my work</summary><div class="faq-in">
+      <p>Canva, Adobe Express and Book Creator all save automatically to your account — sign back in and check your projects list before assuming it's gone. In Canva, check the trash folder too.</p>
+      <p>The storyboard planner on this page does <strong>not</strong> save. Copy or print it at the end of every session.</p>
+    </div></details>
+
+    <details class="faq"><summary>Can I use images, music or fonts I found online?</summary><div class="faq-in">
+      <p>Only if you have the right to. Safest options: the built-in libraries inside Canva, Adobe Express and Book Creator (already licensed for you), anything you photographed, drew or recorded yourself, or media clearly labelled Creative Commons or public domain.</p>
+      <p>Whatever you use, credit it on a final page: what it is, who made it, and where it came from. Using someone's work without permission costs marks and it's the wrong thing to do regardless of marks.</p>
+    </div></details>
+
+    <details class="faq"><summary>How do I make my story accessible?</summary><div class="faq-in">
+      <p>Four checks, all quick. Add alt text to every image so a screen reader can describe it. Caption any speech. Check your text has strong contrast against its background — pale grey on white fails. Keep text on screen long enough to read twice at a comfortable pace.</p>
+      <p>Accessibility isn't an extra. If part of your audience can't access your story, it isn't finished.</p>
+    </div></details>
+
+    <h3 style="margin:34px 0 12px">Still stuck? Work down this list</h3>
+    <div class="panel">
+      <ol class="ladder">
+        <li><div><strong>Search the Help Centre above.</strong> Type the exact problem into your tool's official help search — you're rarely the first person to hit it.</div></li>
+        <li><div><strong>Ask the person next to you.</strong> Two minutes, then swap. Explaining the problem out loud solves it surprisingly often.</div></li>
+        <li><div><strong>Post it on the class board.</strong> Describe what you did, what you expected, and what happened instead.</div></li>
+        <li><div><strong>Come and see your teacher.</strong> Bring the device with the problem on the screen. Don't spend a whole lesson stuck — that's a waste of your time, not a sign of persistence.</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="grid g3">
+      <div>
+        <h4>Story Lab</h4>
+        <p>The learning hub for the Year 7 English digital storytelling project. Bookmark this page — everything you need for the next four weeks is on it.</p>
+      </div>
+      <div>
+        <h4>Built for everyone</h4>
+        <ul>
+          <li>Three learning tracks across the whole site</li>
+          <li>Larger text option</li>
+          <li>Full keyboard navigation</li>
+          <li>Reduced motion respected</li>
+          <li>Printable planning tools</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Curriculum</h4>
+        <p>Australian Curriculum V9 — English, Year 7. <a href="https://v9.australiancurriculum.edu.au/f-10-curriculum/learning-areas/english/year-7" target="_blank" rel="noopener">View the curriculum</a>.</p>
+        <p>Something on this site not working for you? Tell your teacher — it gets fixed.</p>
+      </div>
+    </div>
+    <p class="credit">Story Lab &middot; Year 7 English &middot; Linked resources belong to their creators and are used here for classroom learning.</p>
+  </div>
+</footer>
+
+<!-- printable storyboard target -->
+<div id="printarea"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* =========================================================
+   1. DIFFERENTIATION CONTROLS
+   ========================================================= */
+var segButtons = document.querySelectorAll('.seg button');
+var trackStatus = document.getElementById('trackStatus');
+var TRACK_MSG = {
+  support:'Extra help is on. A blue "Start here" box now appears in every section, and the storyboard shows sentence starters.',
+  core:'Standard tasks. Switch any time — extra help and challenge tasks appear across the whole site.',
+  stretch:'Challenge is on. A red "Push further" box now appears in every section with an extra demand for each task.'
+};
+function setTrack(track){
+  segButtons.forEach(function(x){
+    x.setAttribute('aria-pressed', x.dataset.track === track ? 'true' : 'false');
+  });
+  document.body.dataset.track = track;
+  trackStatus.textContent = TRACK_MSG[track];
+  renderStoryboard(track === 'support');
+  var cls = track === 'support' ? '.for-support' : (track === 'stretch' ? '.for-stretch' : null);
+  if(cls){
+    document.querySelectorAll(cls).forEach(function(el){
+      el.classList.remove('flash');
+      void el.offsetWidth;
+      el.classList.add('flash');
+    });
+  }
+}
+segButtons.forEach(function(b){
+  b.addEventListener('click', function(){ setTrack(b.dataset.track); });
+});
+
+var bigBtn = document.getElementById('bigText');
+bigBtn.addEventListener('click', function(){
+  var on = bigBtn.getAttribute('aria-pressed') === 'true';
+  bigBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
+  document.body.classList.toggle('big-text', !on);
+});
+
+/* =========================================================
+   2. HERO FILM STRIP
+   ========================================================= */
+var stages = {
+  1:['Week 1 — Plan','Choose your story idea and decide who it\'s for. Build the shape of the story before you touch a design tool: who wants what, what gets in the way, and what changes by the end. Finish the week with a completed story arc and a six-panel storyboard.'],
+  2:['Week 2 — Draft','Write the words, gather the images, record the sound. Everything is rough on purpose. A first draft that exists beats a perfect draft that doesn\'t — you can\'t edit a blank page.'],
+  3:['Week 3 — Make','Build it in Canva, Adobe Express or Book Creator. Halfway through, swap with a classmate, watch each other\'s story once, and give one thing that works and one thing that confused you. Then change something because of it.'],
+  4:['Week 4 — Share','Publish it, submit the link, and write 250 words on your design decisions: who your audience was, what each mode was doing, and what you\'d change with another week.']
+};
+var frameBtns = document.querySelectorAll('.frame-btn');
+var stageTitle = document.getElementById('stage-title');
+var stageText = document.getElementById('stage-text');
+var readPanel = document.getElementById('strip-read');
+
+function selectStage(btn){
+  frameBtns.forEach(function(x){ x.setAttribute('aria-selected','false'); });
+  btn.setAttribute('aria-selected','true');
+  var s = stages[btn.dataset.stage];
+  stageTitle.textContent = s[0];
+  stageText.textContent = s[1];
+  readPanel.setAttribute('aria-labelledby', btn.id);
+}
+frameBtns.forEach(function(btn, i){
+  btn.addEventListener('click', function(){ selectStage(btn); });
+  btn.addEventListener('keydown', function(e){
+    var next = null;
+    if(e.key === 'ArrowRight'){ next = frameBtns[(i+1) % frameBtns.length]; }
+    if(e.key === 'ArrowLeft'){ next = frameBtns[(i-1+frameBtns.length) % frameBtns.length]; }
+    if(next){ e.preventDefault(); next.focus(); selectStage(next); }
+  });
+});
+
+/* =========================================================
+   3. ACTIVITY 1 — STORY ARC BUILDER
+   ========================================================= */
+var stories = [
+  {
+    name:'The drone in the creek',
+    events:[
+      {t:'Zara walks the same track home past the creek every afternoon, headphones in, thinking about nothing much.', z:0,
+       why:'Exposition. We meet the character and learn what "normal" looks like before anything disturbs it.'},
+      {t:'She finds a cracked drone in the reeds, still warm, and starts checking who it belongs to.', z:1,
+       why:'Rising action. The ordinary is interrupted and the character starts to act — tension begins to build.'},
+      {t:'The drone\'s owner catches her holding it and accuses her of breaking it.', z:2,
+       why:'Climax. The highest-tension moment where the conflict comes to a head and something has to give.'},
+      {t:'The recovered footage shows the drone hit a branch before Zara arrived.', z:3,
+       why:'Falling action. Consequences of the climax play out and the tension starts to release.'},
+      {t:'They walk home along the creek together, arguing about who gets to fly it next.', z:4,
+       why:'Resolution. A new normal — related to the opening, but changed by everything in between.'}
+    ]
+  },
+  {
+    name:'The last bus',
+    events:[
+      {t:'Every Thursday, Malik catches the 5:40 bus home from his grandmother\'s flat.', z:0,
+       why:'Exposition. A routine is established, which gives the story something to break.'},
+      {t:'This Thursday the bus doesn\'t come, and his phone is at two percent.', z:1,
+       why:'Rising action. A complication appears and gets worse, raising the stakes.'},
+      {t:'The phone dies just as he realises he has walked the wrong way.', z:2,
+       why:'Climax. The lowest, tensest point — the moment the character has no fallback left.'},
+      {t:'A woman closing the corner shop lets him use the landline.', z:3,
+       why:'Falling action. The pressure eases and the situation begins resolving.'},
+      {t:'Now he writes the bus times on paper in his pocket, every single week.', z:4,
+       why:'Resolution. A new normal that shows the character has been changed by the events.'}
+    ]
+  }
+];
+var storyIndex = 0;
+var tray = document.getElementById('tray');
+var zones = document.getElementById('zones');
+var arcScore = document.getElementById('arcScore');
+var picked = null;
+
+function shuffle(a){ var b = a.slice(); for(var i=b.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=b[i]; b[i]=b[j]; b[j]=t; } return b; }
+
+function makeEvent(ev, idx){
+  var el = document.createElement('button');
+  el.type = 'button';
+  el.className = 'event';
+  el.textContent = ev.t;
+  el.draggable = true;
+  el.dataset.correct = ev.z;
+  el.dataset.why = ev.why;
+  el.setAttribute('aria-label','Event: ' + ev.t + '. Select, then choose a stage.');
+  el.addEventListener('dragstart', function(e){
+    picked = el; el.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    try{ e.dataTransfer.setData('text/plain', String(idx)); }catch(err){}
+  });
+  el.addEventListener('dragend', function(){ el.classList.remove('dragging'); });
+  el.addEventListener('click', function(){
+    if(picked === el){ el.classList.remove('picked'); picked = null; return; }
+    if(picked){ picked.classList.remove('picked'); }
+    picked = el; el.classList.add('picked');
+  });
+  return el;
+}
+
+function buildArc(){
+  tray.innerHTML = '';
+  arcScore.className = 'arc-score';
+  arcScore.innerHTML = '';
+  picked = null;
+  var evs = shuffle(stories[storyIndex].events);
+  evs.forEach(function(ev, i){ tray.appendChild(makeEvent(ev, i)); });
+  document.querySelectorAll('.zone').forEach(function(z){
+    z.className = 'zone';
+    z.querySelectorAll('.event, .zone-fb').forEach(function(n){ n.remove(); });
+  });
+}
+
+function placeInto(zone, el){
+  if(!el) return;
+  zone.appendChild(el);
+  el.classList.remove('picked');
+  picked = null;
+}
+
+document.querySelectorAll('.zone').forEach(function(zone){
+  zone.addEventListener('dragover', function(e){ e.preventDefault(); zone.classList.add('over'); });
+  zone.addEventListener('dragleave', function(){ zone.classList.remove('over'); });
+  zone.addEventListener('drop', function(e){
+    e.preventDefault(); zone.classList.remove('over');
+    placeInto(zone, picked);
+  });
+  zone.addEventListener('click', function(e){
+    if(e.target.classList.contains('event')) return;
+    if(picked) placeInto(zone, picked);
+  });
+});
+tray.addEventListener('dragover', function(e){ e.preventDefault(); });
+tray.addEventListener('drop', function(e){ e.preventDefault(); placeInto(tray, picked); });
+tray.addEventListener('click', function(e){ if(e.target === tray && picked) placeInto(tray, picked); });
+
+document.getElementById('arcCheck').addEventListener('click', function(){
+  var right = 0, placed = 0;
+  document.querySelectorAll('.zone').forEach(function(zone){
+    zone.querySelectorAll('.zone-fb').forEach(function(n){ n.remove(); });
+    zone.classList.remove('right','wrong');
+    var ev = zone.querySelector('.event');
+    if(!ev) return;
+    placed++;
+    var fb = document.createElement('p');
+    fb.className = 'zone-fb';
+    if(ev.dataset.correct === zone.dataset.zone){
+      right++;
+      zone.classList.add('right');
+      fb.textContent = '✓ ' + ev.dataset.why;
+    } else {
+      zone.classList.add('wrong');
+      fb.textContent = '✗ Not this stage — try moving it and check again.';
+    }
+    zone.appendChild(fb);
+  });
+  arcScore.className = 'arc-score show';
+  if(placed === 0){
+    arcScore.innerHTML = '<strong>Nothing placed yet.</strong> Drag an event into a stage, or click an event then click a stage.';
+  } else if(right === 5){
+    arcScore.innerHTML = '<strong>All five correct.</strong> That\'s the shape. Now draw the same five stages for your own idea — if you can\'t name your climax, you don\'t have one yet.';
+  } else {
+    arcScore.innerHTML = '<strong>' + right + ' of 5 in the right place.</strong> The green ones are correct and explain themselves. Move the red ones and check again.';
+  }
+});
+document.getElementById('arcReset').addEventListener('click', buildArc);
+document.getElementById('arcSwap').addEventListener('click', function(){
+  storyIndex = (storyIndex + 1) % stories.length;
+  buildArc();
+  arcScore.className = 'arc-score show';
+  arcScore.innerHTML = '<strong>New story loaded:</strong> ' + stories[storyIndex].name + '. Same five stages, different events.';
+});
+buildArc();
+
+/* =========================================================
+   4. ACTIVITY 2 — STORYBOARD STUDIO
+   ========================================================= */
+var SHOTS = ['— choose a shot —','Wide shot','Medium shot','Close-up','Extreme close-up','Over the shoulder','Bird\'s eye'];
+var STARTERS = [
+  ['We open on…','The first words the audience reads are…','Underneath, we hear…'],
+  ['Then we see…','On screen it says…','The sound changes to…'],
+  ['Now the problem shows up when…','The text reads…','We hear…'],
+  ['At the worst moment…','On screen…','The sound…'],
+  ['Afterwards…','The words say…','We hear…'],
+  ['We end on…','The last thing they read is…','The final sound is…']
+];
+var EXAMPLE = [
+  {shot:'Wide shot', see:'Empty creek track at dusk, one figure walking away from us, headphones on.', words:'Every day, the same walk.', sound:'Cicadas, distant traffic, no music yet.'},
+  {shot:'Close-up', see:'A cracked drone half-buried in reeds, one rotor still spinning slowly.', words:'(no text — let the image land)', sound:'Cicadas cut out. A single low note.'},
+  {shot:'Over the shoulder', see:'Zara\'s hands turning the drone over, looking for a name.', words:'Someone lost this.', sound:'Plastic clicking, her breathing.'},
+  {shot:'Medium shot', see:'A boy on the bank, arms out, mouth open mid-shout.', words:'"That\'s MINE — what did you do?"', sound:'Music stabs in, loud.'},
+  {shot:'Close-up', see:'Phone screen playing shaky drone footage — a branch, then static.', words:'It was already broken.', sound:'Music drops away to nothing.'},
+  {shot:'Wide shot', see:'Two figures walking the creek track together, drone between them.', words:'Tomorrow, I get to fly it.', sound:'Cicadas return. Warm music fades up.'}
+];
+var sbGrid = document.getElementById('sbGrid');
+var sbMeter = document.getElementById('sbMeter');
+var sbLabel = document.getElementById('sbLabel');
+var sbStatus = document.getElementById('sbStatus');
+var sbData = [];
+for(var i=0;i<6;i++){ sbData.push({shot:'', see:'', words:'', sound:''}); }
+
+function field(label, tag, panel, key, starter, showStarter){
+  var wrap = document.createElement('div');
+  wrap.className = 'field';
+  var id = 'sb-' + panel + '-' + key;
+  var lb = document.createElement('label');
+  lb.setAttribute('for', id);
+  lb.textContent = label;
+  wrap.appendChild(lb);
+  var input;
+  if(tag === 'select'){
+    input = document.createElement('select');
+    SHOTS.forEach(function(s, idx){
+      var o = document.createElement('option');
+      o.value = idx === 0 ? '' : s;
+      o.textContent = s;
+      input.appendChild(o);
+    });
+  } else if(tag === 'textarea'){
+    input = document.createElement('textarea');
+    input.rows = 2;
+  } else {
+    input = document.createElement('input');
+    input.type = 'text';
+  }
+  input.id = id;
+  input.value = sbData[panel][key] || '';
+  input.addEventListener('input', function(){ sbData[panel][key] = input.value; updateMeter(); });
+  input.addEventListener('change', function(){ sbData[panel][key] = input.value; updateMeter(); });
+  wrap.appendChild(input);
+  if(showStarter && starter){
+    var st = document.createElement('p');
+    st.className = 'starter';
+    st.textContent = starter;
+    wrap.appendChild(st);
+  }
+  return wrap;
+}
+
+function renderStoryboard(showStarters){
+  sbGrid.innerHTML = '';
+  for(var p=0;p<6;p++){
+    (function(p){
+      var panel = document.createElement('div');
+      panel.className = 'sb-panel';
+      var top = document.createElement('div');
+      top.className = 'sb-top';
+      var n = document.createElement('span');
+      n.textContent = 'Panel ' + (p+1);
+      var d = document.createElement('span');
+      d.className = 'done';
+      d.id = 'done-' + p;
+      top.appendChild(n); top.appendChild(d);
+      var body = document.createElement('div');
+      body.className = 'sb-in';
+      body.appendChild(field('Shot type','select',p,'shot','',false));
+      body.appendChild(field('What we see','textarea',p,'see',STARTERS[p][0],showStarters));
+      body.appendChild(field('Words on screen','input',p,'words',STARTERS[p][1],showStarters));
+      body.appendChild(field('What we hear','input',p,'sound',STARTERS[p][2],showStarters));
+      panel.appendChild(top); panel.appendChild(body);
+      sbGrid.appendChild(panel);
+    })(p);
+  }
+  updateMeter();
+}
+
+function panelDone(p){ return sbData[p].see.trim() !== '' && sbData[p].shot !== ''; }
+
+function updateMeter(){
+  var c = 0;
+  for(var p=0;p<6;p++){
+    var mark = document.getElementById('done-' + p);
+    if(panelDone(p)){ c++; if(mark) mark.textContent = '✓'; }
+    else if(mark){ mark.textContent = ''; }
+  }
+  sbMeter.style.width = (c/6*100) + '%';
+  sbLabel.textContent = c + ' of 6 panels planned' + (c === 6 ? ' — storyboard complete. Copy or print it now.' : '');
+}
+
+function storyboardText(){
+  var out = 'MY STORYBOARD — Year 7 digital storytelling\n\n';
+  for(var p=0;p<6;p++){
+    out += 'PANEL ' + (p+1) + '\n';
+    out += '  Shot type:      ' + (sbData[p].shot || '—') + '\n';
+    out += '  What we see:    ' + (sbData[p].see || '—') + '\n';
+    out += '  Words on screen:' + (sbData[p].words || '—') + '\n';
+    out += '  What we hear:   ' + (sbData[p].sound || '—') + '\n\n';
+  }
+  return out;
+}
+
+document.getElementById('sbCopy').addEventListener('click', function(){
+  var txt = storyboardText();
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); sbStatus.textContent = 'Copied. Paste it into your notes or a document now.'; }
+    catch(e){ sbStatus.textContent = 'Copying was blocked — use Print my storyboard instead.'; }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){
+      sbStatus.textContent = 'Copied. Paste it into your notes or a document now.';
+    }).catch(fallback);
+  } else { fallback(); }
+});
+
+document.getElementById('sbPrint').addEventListener('click', function(){
+  var area = document.getElementById('printarea');
+  var rows = '';
+  for(var p=0;p<6;p++){
+    rows += '<tr><td><strong>' + (p+1) + '</strong></td><td>' + esc(sbData[p].shot) + '</td><td>' + esc(sbData[p].see) +
+            '</td><td>' + esc(sbData[p].words) + '</td><td>' + esc(sbData[p].sound) + '</td></tr>';
+  }
+  area.innerHTML = '<h2>My storyboard — Year 7 digital storytelling</h2>' +
+    '<p>Name: ________________________  Class: __________  Audience: ______________________</p>' +
+    '<table><thead><tr><th>#</th><th>Shot type</th><th>What we see</th><th>Words on screen</th><th>What we hear</th></tr></thead><tbody>' +
+    rows + '</tbody></table>';
+  document.body.classList.add('printing');
+  window.print();
+  setTimeout(function(){ document.body.classList.remove('printing'); }, 600);
+});
+window.addEventListener('afterprint', function(){ document.body.classList.remove('printing'); });
+
+function esc(s){ return String(s||'').replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+
+document.getElementById('sbExample').addEventListener('click', function(){
+  for(var p=0;p<6;p++){ sbData[p] = { shot:EXAMPLE[p].shot, see:EXAMPLE[p].see, words:EXAMPLE[p].words, sound:EXAMPLE[p].sound }; }
+  renderStoryboard(document.body.dataset.track === 'support');
+  sbStatus.textContent = 'Worked example loaded — read how each panel gives the image, the words and the sound different jobs. Clear it before you write your own.';
+});
+
+document.getElementById('sbClear').addEventListener('click', function(){
+  for(var p=0;p<6;p++){ sbData[p] = { shot:'', see:'', words:'', sound:'' }; }
+  renderStoryboard(document.body.dataset.track === 'support');
+  sbStatus.textContent = 'All panels cleared. Your work stays in this browser tab only — copy or print it before you close the page.';
+});
+
+renderStoryboard(false);
+
+/* =========================================================
+   5. ACTIVITY 3 — WHICH MODE CARRIES IT?
+   ========================================================= */
+var questions = [
+  {
+    q:'Your story opens in an abandoned swimming pool. How do you establish the setting?',
+    opts:[
+      {t:'A paragraph of narration describing the cracked tiles, the silence and the smell.',
+       ok:false, fb:'Workable, but slow. In a 90-second multimodal story, description that an image could deliver instantly is expensive. Save your words for what images can\'t show.'},
+      {t:'One wide image of the pool, held for three seconds, with ambient echo underneath.',
+       ok:true, fb:'Strong choice. Images establish setting far faster than words, and the echo adds emptiness the picture alone can\'t. Each mode is doing a different job — that\'s exactly what multimodal means.'},
+      {t:'A caption that says "An abandoned swimming pool."',
+       ok:false, fb:'This tells the audience something the image is already showing. When words duplicate the picture, you\'ve used two modes to do one job.'}
+    ]
+  },
+  {
+    q:'Your character is lying — they say they\'re fine, but they\'re not. How does the audience find out?',
+    opts:[
+      {t:'The narrator states directly that she was lying.',
+       ok:false, fb:'Clear, but it flattens the moment. Being told a fact is much weaker than working it out — and it wastes the extra modes you have available.'},
+      {t:'She says "I\'m fine" while the image shows her hands shaking, and the music doesn\'t resolve.',
+       ok:true, fb:'Excellent. You\'ve created a deliberate gap between what\'s said and what\'s shown, and the audience reads the truth in the gap. This is one of the most powerful things multimodal storytelling can do.'},
+      {t:'Bold red text on screen reading "SHE IS LYING".',
+       ok:false, fb:'It works, but it removes all subtlety and does the audience\'s thinking for them. Consider whether your audience needs it spelled out this hard.'}
+    ]
+  },
+  {
+    q:'You want the middle section to feel tense and rushed. What carries that feeling best?',
+    opts:[
+      {t:'Shorter panels, faster cuts, and music that speeds up.',
+       ok:true, fb:'Right. Pace is a design decision, not just a writing one. Panel duration, cut rhythm and tempo all control how fast the audience\'s pulse goes.'},
+      {t:'Write the word "suddenly" more often.',
+       ok:false, fb:'Telling the audience it\'s tense rarely makes them feel tense. Structure and pace do the work that adverbs can\'t.'},
+      {t:'Switch to a red background.',
+       ok:false, fb:'Colour helps mood, but on its own it\'s a blunt instrument. Pair it with pacing changes or it just looks like a design choice with nothing behind it.'}
+    ]
+  },
+  {
+    q:'Your audience is Year 3–4 students. Your draft uses a thin grey handwriting font at small size.',
+    opts:[
+      {t:'Keep it — it suits the mood of the story.',
+       ok:false, fb:'Mood matters, but not more than being readable. If a chunk of your audience can\'t decode the words, the mood never reaches them.'},
+      {t:'Swap to a clear, larger font with strong contrast, and keep the handwriting for a title only.',
+       ok:true, fb:'Good compromise. You keep the character of the decorative font where it\'s big enough to read, and everything the audience must actually read is legible. Designing for a real audience means real constraints.'},
+      {t:'Remove the text altogether and narrate it.',
+       ok:false, fb:'Possible, and narration suits younger audiences — but read-aloud alone excludes anyone who can\'t hear it or is working without sound. Captions plus narration is safer.'}
+    ]
+  },
+  {
+    q:'You\'re nearly done. Which of these should you fix first?',
+    opts:[
+      {t:'Add a fancier transition between panels.',
+       ok:false, fb:'Transitions are the last five percent. If the story works, they polish it; if it doesn\'t, they hide nothing.'},
+      {t:'Add alt text to your images and captions to any speech.',
+       ok:true, fb:'Correct, and it\'s not just about marks. Alt text and captions decide whether part of your audience can access the story at all. An inaccessible story is an unfinished story.'},
+      {t:'Find a better font for the credits page.',
+       ok:false, fb:'Fine later. Right now there are choices affecting whether people can use your story at all — those come first.'}
+    ]
+  }
+];
+var quizWrap = document.getElementById('quiz');
+var tally = document.getElementById('tally');
+var answered = 0, scored = 0;
+
+function buildQuiz(){
+  quizWrap.innerHTML = '';
+  answered = 0; scored = 0;
+  tally.className = 'tally';
+  tally.innerHTML = '';
+  questions.forEach(function(item, qi){
+    var box = document.createElement('div');
+    box.className = 'q';
+    var h = document.createElement('h4');
+    h.textContent = (qi+1) + '. ' + item.q;
+    box.appendChild(h);
+    var opts = document.createElement('div');
+    opts.className = 'opts';
+    var fb = document.createElement('p');
+    fb.className = 'fb';
+    item.opts.forEach(function(o){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.textContent = o.t;
+      b.addEventListener('click', function(){
+        if(box.dataset.done) return;
+        box.dataset.done = '1';
+        answered++;
+        if(o.ok) scored++;
+        b.classList.add(o.ok ? 'good' : 'bad');
+        opts.querySelectorAll('.opt').forEach(function(x){ x.disabled = true; });
+        fb.textContent = o.fb;
+        fb.className = 'fb show';
+        if(answered === questions.length) showTally();
+      });
+      opts.appendChild(b);
+    });
+    box.appendChild(opts);
+    box.appendChild(fb);
+    quizWrap.appendChild(box);
+  });
+}
+function showTally(){
+  tally.className = 'tally show';
+  var msg;
+  if(scored >= 4){ msg = 'You\'re thinking like a designer — you\'re choosing modes for what they do, not for what\'s easiest. Take that thinking straight into your storyboard.'; }
+  else if(scored >= 2){ msg = 'You\'ve got the idea. Reread the feedback on the ones you missed — the pattern is usually "don\'t make two modes do the same job".'; }
+  else { msg = 'Worth another go. The rule underneath all five: every mode should add something the others can\'t. Read the feedback, then try again.'; }
+  tally.innerHTML = '<strong>' + scored + ' of 5.</strong> ' + msg;
+}
+document.getElementById('quizReset').addEventListener('click', buildQuiz);
+buildQuiz();
+
+/* =========================================================
+   6. HELP CENTRE TABS
+   ========================================================= */
+var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+function selectTab(tab){
+  tabs.forEach(function(t){
+    var on = t === tab;
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  });
+}
+tabs.forEach(function(tab, i){
+  tab.addEventListener('click', function(){ selectTab(tab); });
+  tab.addEventListener('keydown', function(e){
+    var next = null;
+    if(e.key === 'ArrowRight'){ next = tabs[(i+1) % tabs.length]; }
+    if(e.key === 'ArrowLeft'){ next = tabs[(i-1+tabs.length) % tabs.length]; }
+    if(next){ e.preventDefault(); next.focus(); selectTab(next); }
+  });
+});
+
+})();
+</script>
+</body>
+</html>
